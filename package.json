@@ -1,0 +1,9 @@
+{
+  "name": "persona",
+  "private": true,
+  "type": "module",
+  "description": "How Crazy Am I? A static, no-dependency quiz. Nothing to install.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
