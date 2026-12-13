@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>The test &middot; How Crazy Am I?</title>
+<meta name="description" content="52 questions, one at a time. Not a diagnosis. Nothing leaves your browser.">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/test.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the question</a>
+
+<header class="masthead">
+  <div class="formstrip"><div class="wrap formstrip__in"><span>Form HC-1 (Rev. 12/26)</span><span class="formstrip__mid">Dept. of Unserious Assessment</span><span>Page 2 of 4</span></div></div>
+  <div class="wrap masthead__in">
+    <a class="wordmark" href="index.html"><span class="wordmark__name">How Crazy Am&nbsp;I?</span><span class="wordmark__sub">Form HC-1</span></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="test.html" aria-current="page">Test</a></li>
+        <li><a href="science.html"><span class="nav__long">The real&nbsp;</span>Science</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="test">
+  <div class="wrap">
+    <h1 class="sr-only">The test: 52 questions</h1>
+
+    <noscript>
+      <div class="noscript">
+        <p><strong>This form needs JavaScript to turn its own pages.</strong> Everything runs in your browser and nothing is sent anywhere, but without JavaScript the questions can&rsquo;t move or add up.</p>
+        <p>Switch it on for this site and reload, or <a href="science.html">read the real science</a> instead, which works fine without it.</p>
+      </div>
+    </noscript>
+
+    <div class="test__layout" id="app" hidden>
+      <div class="test__main">
+        <p class="test__resume" id="resume" hidden></p>
+        <div class="test__meta">
+          <p class="test__count" id="count">Question 1 of 52</p>
+          <p class="test__section" id="part">Part A of 4</p>
+        </div>
+        <div class="progress" id="progress" role="progressbar" aria-label="Answered so far" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0" aria-valuetext="0 of 52 answered">
+          <div class="progress__fill" id="fill"></div>
+        </div>
+
+        <div class="qcard">
+          <div class="qcard__top"><span class="qcard__no" id="qno">Field 01</span><span class="qcard__hint">Tick one box. Be honest; nobody is watching.</span></div>
+          <div class="qcard__body">
+            <fieldset class="q">
+              <legend id="legend" tabindex="-1"><span class="sr-only" id="legend-pos">Question 1 of 52. </span><span id="qtext">Loading the form&hellip;</span></legend>
+              <div class="answers" id="answers">
+                <label class="answer"><input type="radio" name="answer" value="1"><span class="answer__text">Strongly disagree</span><span class="answer__key" aria-hidden="true">1</span></label>
+                <label class="answer"><input type="radio" name="answer" value="2"><span class="answer__text">Disagree</span><span class="answer__key" aria-hidden="true">2</span></label>
+                <label class="answer"><input type="radio" name="answer" value="3"><span class="answer__text">Neutral</span><span class="answer__key" aria-hidden="true">3</span></label>
+                <label class="answer"><input type="radio" name="answer" value="4"><span class="answer__text">Agree</span><span class="answer__key" aria-hidden="true">4</span></label>
+                <label class="answer"><input type="radio" name="answer" value="5"><span class="answer__text">Strongly agree</span><span class="answer__key" aria-hidden="true">5</span></label>
+              </div>
+            </fieldset>
+            <div class="office-note__live" aria-live="polite"><p class="office-note" id="note" hidden></p></div>
+          </div>
+        </div>
+
+        <div class="qnav">
+          <button class="btn btn--ghost" id="back" type="button"><span class="btn__arrow" aria-hidden="true">&larr;</span> Back</button>
+          <button class="btn" id="next" type="button" disabled><span id="next-label">Next</span> <span class="btn__arrow" aria-hidden="true">&rarr;</span></button>
+        </div>
+        <div class="test__tools">
+          <p class="test__keys">Keys 1 to 5 tick a box and move on. Arrow keys move the tick without moving on.</p>
+          <button class="linkbtn" id="restart" type="button">Start over</button>
+        </div>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+
+      <aside class="test__aside" aria-label="Form status">
+        <ol class="sections" id="parts">
+          <li><span class="tickbox" aria-hidden="true"></span>Part A &middot; Q 1&ndash;13<span class="sr-only part-state"></span></li>
+          <li><span class="tickbox" aria-hidden="true"></span>Part B &middot; Q 14&ndash;26<span class="sr-only part-state"></span></li>
+          <li><span class="tickbox" aria-hidden="true"></span>Part C &middot; Q 27&ndash;39<span class="sr-only part-state"></span></li>
+          <li><span class="tickbox" aria-hidden="true"></span>Part D &middot; Q 40&ndash;52<span class="sr-only part-state"></span></li>
+        </ol>
+        <div class="office" role="note" aria-label="For office use only">
+          <span class="office__head">For office use only</span>
+          <dl>
+            <div><dt>Assessor</dt><dd>A JavaScript file</dd></div>
+            <div><dt>Qualifications</dt><dd>None whatsoever</dd></div>
+            <div><dt>Answers kept</dt><dd>This tab, until your results</dd></div>
+            <div><dt>Time limit</dt><dd>None. Stretch if you like.</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>Not a diagnosis.</strong> Not the DSM, not the PID-5, not affiliated with the APA.</p>
+    <p>Your answers stay in this tab and are wiped when your results appear.</p>
+    <p class="site-foot__form">Form HC-1 (Rev. 12/26) &middot; Page 2 of 4 &middot; <a href="science.html#credits">Sources and credits</a></p>
+  </div>
+</footer>
+</body>
+</html>
