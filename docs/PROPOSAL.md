@@ -75,124 +75,124 @@ The dial is a heat meter and the six domains are flavours. It fits "spicy Antago
 | 3 | A Lot, Actually | Moderate |
 | 4 | Running Very Hot | Severe |
 
-Domain bands read "a pinch", "seasoned", "spicy". At Level 2 the support block moves up to sit directly under the dial. At Levels 3 and 4 the jokes step back (see "Serious mode" in section 4).
+Domain bands read "a pinch", "seasoned", "spicy" at every level. At Levels 2, 3 and 4 the support block sits directly under the dial. At Levels 3 and 4 the classic-pattern section is not shown (see "Levels 3 and 4" in section 4).
 
 ### The name
 "How Crazy Am I?" stays as briefed. The word "crazy" pulls against "never stigmatizing", so the subtitle does the balancing: "A deeply unserious quiz about a serious change to the DSM."
 
 ## 4. Scoring (illustrative, not validated)
 
-This section matches the shipped code in `js/scoring.js` (fix round 1). All cut points are our own invention.
+This section matches the shipped code in `js/scoring.js` (Round 2). All cut points and weights are our own invention.
 
 - 52 items, answered 1 to 5. Reverse-keyed items are marked (R) and score 6 minus the answer.
-- **Level (0-4):** the mean of the 16 functioning items. Cuts: below 2.4 is Level 0, 2.4 to under 3.1 is Level 1, 3.1 to under 3.7 is Level 2, 3.7 to under 4.3 is Level 3, and 4.3 or more is Level 4. The cuts are set conservatively so most people land at 0 or 1.
-- **Domains:** six domains of 6 items each. Each domain mean becomes one of five steps (0-4). Cuts: below 1.8 is step 0, 1.8 to under 2.6 is step 1, 2.6 to under 3.4 is step 2, 3.4 to under 4.2 is step 3, and 4.2 or more is step 4. Steps 0-1 read "a pinch", step 2 "seasoned", and steps 3-4 "spicy". So "spicy" means a domain mean of 3.4 or higher.
-- **Closest classic pattern:** each of the 10 labels has a letter, one or two domains, and a list of marker items:
+- **Level (0-4):** the mean of the 16 functioning items. Cuts: below 2.4 is Level 0, 2.4 to under 3.1 is Level 1, 3.1 to under 3.7 is Level 2, 3.7 to under 4.3 is Level 3, and 4.3 or more is Level 4.
+- **Domains:** six domains of 6 items each. Each domain mean becomes one of five steps (0-4). Cuts: below 1.8 is step 0, 1.8 to under 2.6 is step 1, 2.6 to under 3.4 is step 2, 3.4 to under 4.2 is step 3, and 4.2 or more is step 4. Steps 0-1 read "a pinch", step 2 "seasoned", and steps 3-4 "spicy".
+- **Returned forms (same-box answering):** the form is not scored when any of these holds: 46 or more of the 52 raw answers are the same value; the mean RAW answer on the 14 reverse-keyed items and the mean RAW answer on the 38 forward-keyed items are both 4.0 or more (agrees with everything); or both are 2.0 or less (disagrees with everything). The test sends the user to `results.html#r=returned` (a polite "form returned" page) with no score, pattern or card. See `isReturned` in `js/scoring.js`.
+- **Closest classic pattern:** each of the 10 labels has a letter, one or two domains, marker items and key items. "Inverted" means the marker scores 6 minus its keyed value (for example dependent counts a long fuse, not a short one).
 
-  | Letter | Pattern | Domains | Marker items |
-  |---|---|---|---|
-  | a | antisocial | ANT, DIS | 31, 32, 33, 35, 36 |
-  | b | avoidant | DET, NA | 23, 18, 25 |
-  | c | borderline | NA, DIS | 17, 19, 21, 35, 47 |
-  | d | dependent | NA | 19, 20, 18 |
-  | e | histrionic | ANT, NA | 30, 17 |
-  | f | narcissistic | ANT | 29, 30, 31 |
-  | g | obsessive-compulsive | COM | 41, 43, 26 |
-  | h | paranoid | NA | 22, 21 |
-  | i | schizoid | DET | 23, 24, 25 |
-  | j | schizotypal | PSY | 47, 48, 49, 22 |
+  | Letter | Pattern | Domains | Marker items | Key items |
+  |---|---|---|---|---|
+  | a | antisocial | ANT, DIS | 31, 32, 33, 36, 39 | 32, 33 |
+  | b | avoidant | DET, NA | 3, 18, 25, 23 | 3, 25 |
+  | c | borderline | NA, DIS | 17, 14, 2, 19, 35, 21 | 17, 14 |
+  | d | dependent | NA | 20, 19, 21 (inverted) | 20, 19 |
+  | e | histrionic | ANT, NA | 30, 34, 17, 2 | 30, 34, 17 |
+  | f | narcissistic | ANT | 29, 30, 9, 31 | 29 |
+  | g | obsessive-compulsive | COM | 41, 43, 44, 46, 26 | 41, 43 |
+  | h | paranoid | NA | 22, 22, 21, 15 | 22, 21 |
+  | i | schizoid | DET | 24, 26, 3 (inverted), 13 | 24, 26 |
+  | j | schizotypal | PSY | 47, 48, 49, 51, 22 | 47, 48, 51 |
 
-  Pattern score = 0.5 x (mean of its domain means) + 0.5 x (mean of its keyed marker items).
-  A pattern is eligible only if at least one of its own domains is spicy (step 3 or 4). The top eligible score must be 3.5 or higher to be named. Any other eligible pattern within 0.15 of the top is shown as a tie, with at most two letters. If no pattern qualifies, the result reads "No classic pattern: pleasantly unclassifiable".
-- **Serious mode (Levels 3 and 4):**
-  - There is no funny label. The page shows "Level N of 4" and the proposal's label in plain type.
-  - The bands read "lower", "middle" and "higher", with no red chips.
-  - The pattern section is not shown. One plain sentence says the quiz skips that part.
-  - The title, the share text and the card all use "Level N of 4 on a joke quiz. Not a diagnosis.", and no domains are named in large type.
-  - The support block sits directly under the dial. It does the same at Level 2, but Levels 0-1 keep it at the bottom.
-- **Share line, other levels:** "Level N with spicy X and Y" when any domain is spicy; otherwise "Level N, nothing spicy to report". The word "mild" is used only for the Level 2 label.
-- **Share link:** the hash is `#r=` + the level digit + six step digits + `-` + the pattern letter(s), or `x` for none. Example: `#r=2334402-af`. It holds the level, six domain steps and, when shown, the pattern letter(s). Never the answers. Pattern letters are dropped at Levels 3-4. A hash with a letter whose domains are not spicy is rejected as damaged.
-- No items about self-harm, suicide or depressed mood, on purpose: a joke quiz should not score those.
+  - Pattern score = 0.35 x (mean of its domain means) + 0.65 x (mean of its keyed markers). Item 22 counts twice for paranoid.
+  - A pattern is eligible only if (1) at least one of its own domains is spicy (step 3 or 4) and (2) every key item is keyed 4 or higher (Agree or stronger, after reversing).
+  - The top eligible score must be 3.5 or higher. Count the eligible patterns within 0.15 of the top: one gives that pattern, exactly two give a tie (both letters, alphabetical), three or more give no pattern ("too mixed to pick").
+  - If no pattern qualifies, the result reads "No classic pattern: pleasantly unclassifiable".
+- **Simulation:** `node tests/sim.mjs 5000`, written up in `docs/SIM-RESULTS.md`. With random answers no single pattern is named more than 7.9% of the time. Archetypes built to fit a pattern get it alone 44.7% (borderline) to 79.2% (obsessive-compulsive) of the time. These are made-up models, not people.
+- **Levels 3 and 4 (owner decision):** the funny label, the flag and the share card are the same as for everyone, and the bands read "a pinch / seasoned / spicy" as at every level. The support block sits directly under the dial (as at Level 2), and the classic-pattern section is not shown (owned by `js/results.js`). The scorer still works the pattern out, but the link drops the letters at these levels (`resultCode` writes `x`) and the parser ignores any letters on a Level 3-4 code, so a link never carries a pattern the page does not show.
+- **Share link:** `#r=<code>` where code is the level digit + six step digits (NA, DET, ANT, DIS, COM, PSY) + `-` + the pattern letter(s), or `x` for none, or the word `returned`. Optional `&n=<name>` (1 to 16 ASCII letters), `&vs=<code>` (the other form in a compare) and `&vn=<name>` (needs `vs`). Example: `#r=2334402-af&n=Sam`. Keys must be in that set, with no duplicates, `r` first, 160 characters at most. A bad, empty or over-long name (or a `vn` without a `vs`) is dropped and the result still renders; names display with the first letter capitalised. Anything else is "damaged". It never holds the answers. A hash with a letter whose domains are not spicy is rejected as damaged (Levels 0-2; letters on a Level 3-4 code are ignored).
+- No items about self-harm, suicide or low or depressed mood, on purpose: a joke quiz should not score those.
 
 ## 5. Items (all original)
+
+This list is generated from the shipped `js/items.js` (Round 2). The approved batch of 34 replacements is in, with these builder fixes: item 25 is a Detachment item (no low mood), items 47, 48 and 51 do not touch faith, spirituality or reading people, and item 34 was rewritten as a reverse-keyed attention-seeking item so histrionic has a marker of its own. Facet tags follow the lead's AMPD facet map. (R) means reverse-keyed. "Shown as Q" is the position in the fixed test order.
 
 ### Personality functioning (16)
 
 **Identity**
-1. I could describe who I am to a stranger without a 20-minute preamble. (R)
-2. Who I am seems to change depending on who else is in the room.
-3. One piece of criticism can rewrite my whole opinion of myself for the day.
-4. I can usually tell which feelings are mine and which I caught from the people around me. (R)
+1. I could describe who I am to a stranger without a 20-minute preamble. (R) (identity; shown as Q35)
+2. Who I am seems to change depending on who else is in the room. (identity; marker: borderline, histrionic; shown as Q44)
+3. One piece of criticism can rewrite my whole opinion of myself for the day. (self-esteem; marker: avoidant (key), schizoid (inverted); shown as Q31)
+4. I can tell the difference between my feelings and the group chat’s feelings. (R) (identity; shown as Q13)
 
 **Self-direction**
-5. The goals I set are ones I have a realistic shot at. (R)
-6. My life plan gets fully rewritten about as often as my phone updates.
-7. When I ask myself why I did something, I can usually come up with an honest answer. (R)
-8. My standards for myself are either sky-high or on the floor, with not much in between.
+5. My goals fit the person I actually am, not a version of me with a personal chef and a free year. (R) (self-direction; shown as Q37)
+6. My life plan gets fully rewritten about as often as my phone updates. (self-direction; shown as Q17)
+7. When I do something odd, I can explain why without blaming the moon. (R) (self-direction; shown as Q28)
+8. My standards for myself are either sky-high or on the floor, with not much in between. (self-direction; shown as Q48)
 
 **Empathy**
-9. I'm often surprised to find out how something I said landed.
-10. I can see why someone thinks differently from me even when I'm sure they're wrong. (R)
-11. Other people's reactions to me are frequently a mystery.
-12. I notice when someone near me is having a rough day without being told. (R)
+9. I’ve been genuinely shocked to learn a “harmless” comment of mine started a feud. (empathy; marker: narcissistic; shown as Q50)
+10. I can explain the other side’s argument well enough that they’d nod along. (R) (empathy; shown as Q15)
+11. Other people’s reactions to me feel like a plot twist I didn’t read the setup for. (empathy; shown as Q23)
+12. I can tell a friend is having a bad day from the punctuation in their texts. (R) (empathy; shown as Q42)
 
 **Intimacy**
-13. I have at least one relationship that has survived a real disagreement. (R)
-14. Getting close to people tends to end in either a merger or a fire.
-15. Relationships feel more like transactions than connections to me.
-16. I can lean on people and let them lean on me without keeping score. (R)
+13. At least one person has seen me at my worst and still texts me first. (R) (intimacy; marker: schizoid; shown as Q19)
+14. Getting close to people tends to end in either a merger or a fire. (intimacy; marker: borderline (key); shown as Q25)
+15. Friendship is mostly a ledger of who owes whom a favor. (intimacy; marker: paranoid; shown as Q40)
+16. I can let a friend pay for dinner without drafting a repayment plan. (R) (intimacy; shown as Q52)
 
 ### Trait domains (36)
 
 **Negative Affectivity**
-17. My mood can go from fine to not fine faster than a browser tab crashes. (lability; marker: borderline, histrionic)
-18. My brain keeps a running list of things that could go wrong, and it is thorough. (anxiousness)
-19. When someone I care about is slow to reply, I assume the worst. (separation insecurity; marker: dependent, borderline)
-20. I go along with what others want, even when I quietly disagree, so they'll stick around. (submissiveness; marker: dependent)
-21. It takes a lot to make me angry. (R) (hostility; marker: paranoid, borderline)
-22. I suspect people have hidden motives even when they're being nice. (suspiciousness; marker: paranoid, schizotypal)
+17. My mood can go from fine to not fine faster than a browser tab crashes. (emotional lability; marker: borderline (key), histrionic (key); shown as Q51)
+18. My brain runs a 24-hour disaster forecast, and it is never off the air. (anxiousness; marker: avoidant; shown as Q33)
+19. If my message says “Read” and nothing comes back, I’ve drafted the breakup speech by minute ten. (separation insecurity; marker: borderline, dependent (key); shown as Q14)
+20. I’ve said “I love that place!” about a restaurant I hate, so nobody would be annoyed with me. (submissiveness; marker: dependent (key); shown as Q24)
+21. My fuse is long enough to survive a reply-all chain. (R) (hostility; marker: borderline, dependent (inverted), paranoid (key); shown as Q10)
+22. When someone is unusually nice to me, I start looking for the catch. (suspiciousness; marker: paranoid (key), schizotypal; shown as Q5)
 
 **Detachment**
-23. A cancelled plan is the best kind of plan. (withdrawal; marker: avoidant, schizoid)
-24. I'd rather keep people at arm's length than let them really know me. (intimacy avoidance; marker: schizoid)
-25. Things that are supposed to be fun often leave me flat. (anhedonia)
-26. People tell me they can't tell what I'm feeling. (restricted affectivity; marker: obsessive-compulsive)
-27. Time with people I like leaves me with more energy than I started with. (R)
-28. I could go a long time without company and not really miss it.
+23. A cancelled plan is the best kind of plan. (withdrawal; marker: avoidant; shown as Q30)
+24. I’d rather people know my coffee order than my feelings. (intimacy avoidance; marker: schizoid (key); shown as Q47)
+25. I attend parties the way other people attend dentist appointments. (withdrawal; marker: avoidant (key); shown as Q2)
+26. Friends have asked if I’m okay while I was, as far as I knew, having a great time. (restricted affectivity; marker: obsessive-compulsive, schizoid (key); shown as Q36)
+27. Time with people I like leaves me with more energy than I started with. (R) (withdrawal; shown as Q21)
+28. I could spend a month as a lighthouse keeper, and the hard part would be the stairs. (withdrawal; shown as Q11)
 
 **Antagonism**
-29. Honestly, most rules were written for people less capable than me. (grandiosity; marker: narcissistic)
-30. If I'm not the center of attention, I start working on a plan to get there. (attention seeking; marker: histrionic, narcissistic)
-31. I know how to get people to do what I want, and I use it. (manipulativeness; marker: antisocial, narcissistic)
-32. I'll bend the truth if it gets me a better outcome. (deceitfulness; marker: antisocial)
-33. Other people's problems are, frankly, other people's problems. (callousness; marker: antisocial)
-34. I feel bad when I realize I've hurt someone. (R)
+29. Honestly, most rules were written for people less capable than me. (grandiosity; marker: narcissistic (key); shown as Q34)
+30. If I’m not the center of attention, I start working on a plan to get there. (attention seeking; marker: histrionic (key), narcissistic; shown as Q3)
+31. I know exactly which compliment gets people to do what I want, and I use it. (manipulativeness; marker: antisocial, narcissistic; shown as Q27)
+32. I’ll round the truth up if it gets me a better deal. (deceitfulness; marker: antisocial (key); shown as Q22)
+33. When a friend starts venting, I start checking the time. (callousness; marker: antisocial (key); shown as Q8)
+34. I’m happy to let someone else tell the story at dinner, even when it’s my story. (R) (attention seeking; marker: histrionic (key); shown as Q49)
 
 **Disinhibition**
-35. I act first and invent the reasoning later. (impulsivity; marker: borderline, antisocial)
-36. "Future me will deal with it" is a core part of my planning process. (irresponsibility; marker: antisocial)
-37. I've made a big decision on a whim and had to clean up after it.
-38. I lose track of bills, deadlines or promises more often than I'd like.
-39. If something sounds risky and fun, the "fun" part wins.
-40. I finish what I start, even after the boring part arrives. (R)
+35. I act first and invent the reasoning later. (impulsivity; marker: borderline; shown as Q45)
+36. “Future me will deal with it” is a core part of my planning process. (irresponsibility; marker: antisocial; shown as Q1)
+37. I own at least one thing I bought at 1 a.m. and cannot explain. (impulsivity; shown as Q20)
+38. I have a “deal with it later” pile, and it is mostly a graveyard. (irresponsibility; shown as Q7)
+39. If something sounds risky and fun, the “fun” part wins. (risk taking; marker: antisocial; shown as Q39)
+40. My hobby projects get finished, not just bought. (R) (distractibility; shown as Q26)
 
 **Compulsivity**
-41. If it isn't done perfectly, it isn't done. (rigid perfectionism; marker: obsessive-compulsive)
-42. There is a right way to load a dishwasher, and I am prepared to defend it.
-43. I keep working on something long after it stopped being productive. (perseveration; marker: obsessive-compulsive)
-44. I'd rather do it all myself than watch someone do it wrong.
-45. A last-minute change of plans doesn't bother me. (R)
-46. Rules are rules, even when bending one would hurt nobody.
+41. “Good enough” is not a phrase I say about my own work. (rigid perfectionism; marker: obsessive-compulsive (key); shown as Q6)
+42. There is a right way to load a dishwasher, and I am prepared to defend it. (rigid perfectionism; shown as Q9)
+43. I’ve re-sent an email just to fix a typo nobody else would have noticed. (rigid perfectionism; marker: obsessive-compulsive (key); shown as Q41)
+44. Group projects are solo projects with witnesses: I end up redoing everyone’s part. (rigid perfectionism; marker: obsessive-compulsive; shown as Q32)
+45. If plans change an hour before, I just go with it. (R) (rigid perfectionism; shown as Q46)
+46. I follow rules I know are pointless, because they are, technically, the rule. (rigid perfectionism; marker: obsessive-compulsive; shown as Q18)
 
 **Psychoticism**
-47. I've had experiences I can't explain that other people don't seem to have. (perceptual; marker: schizotypal, borderline)
-48. I notice signs, patterns or coincidences that feel meant for me. (unusual beliefs; marker: schizotypal)
-49. People have called my ideas "out there", and they did not mean it as a compliment. (eccentricity; marker: schizotypal)
-50. Sometimes the world feels slightly unreal, like I'm watching it through glass.
-51. I sometimes sense a presence or a mood in a room before there's any evidence for it.
-52. My habits and tastes are about as conventional as they come. (R)
+47. My eyes and ears play tricks on me more often than they seem to on other people. (perceptual dysregulation; marker: schizotypal (key); shown as Q4)
+48. I’ve thought about someone, they texted right then, and I’m fairly sure I caused it. (unusual beliefs; marker: schizotypal (key); shown as Q38)
+49. People have called my ideas “out there”, and they did not mean it as a compliment. (eccentricity; marker: schizotypal; shown as Q29)
+50. Sometimes the world feels slightly unreal, like I’m watching it through glass. (perceptual dysregulation; shown as Q43)
+51. Friends have stopped me mid-story to ask how we got here, and honestly, I wasn’t sure either. (cognitive dysregulation; marker: schizotypal (key); shown as Q12)
+52. My taste in music, food and hobbies would bore an algorithm. (R) (eccentricity; shown as Q16)
 
-Items are shown in a fixed shuffled order so no domain runs six in a row.
+Test order (item ids): 36, 25, 30, 47, 22, 41, 38, 33, 42, 21, 28, 51, 4, 19, 10, 52, 6, 46, 13, 37, 27, 32, 11, 20, 14, 40, 31, 7, 49, 23, 3, 44, 18, 29, 1, 26, 5, 48, 39, 15, 43, 12, 50, 2, 35, 45, 24, 8, 34, 9, 17, 16. No two neighbours share a group, and each group has at least one reverse-keyed item.
 
 ## 6. Stack and pages
 

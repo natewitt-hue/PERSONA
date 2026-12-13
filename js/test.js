@@ -1,17 +1,35 @@
 // Test page: one item per screen, answers kept in sessionStorage only.
 import { ITEMS, ORDER } from './items.js';
-import { score, encode, isComplete } from './scoring.js';
+import { score, encode, isComplete, isReturned, RETURNED } from './scoring.js';
 
 const KEY = 'hc1-progress';
+const FRESH_KEY = 'hc1.fresh'; // contract with js/results.js, see docs/BUILD-STATE.md
 const TOTAL = ORDER.length;
 const BY_ID = new Map(ITEMS.map((it) => [it.id, it]));
 const PART_SIZE = 13;
-const PARTS = ['A', 'B', 'C', 'D'];
+// Section headers are by position, not by question group: the order mixes groups on purpose.
+const PARTS = [
+  { letter: 'A', name: 'Identity and Other Mysteries', gag: 'Questions about you. Please answer as yourself, not as your best day.' },
+  { letter: 'B', name: 'Feelings, Unprocessed', gag: 'Feelings may be filed in any order. Nobody has theirs alphabetised.' },
+  { letter: 'C', name: 'Conduct in Group Chats', gag: 'This part concerns other people. They are not here to defend themselves.' },
+  { letter: 'D', name: 'Rules, Rituals and the Dishwasher', gag: 'The final part. Please load it the correct way, whatever that is.' },
+];
+// Dry office notes, roughly every fifth question. About the form and the office, never about a condition.
 const NOTES = {
-  14: 'Office note: a quarter done. Roll your shoulders. We can’t check, but we can suggest.',
+  5: 'Office note: five in. The assessor has noted your excellent posture. (Assumed.)',
+  10: 'Office note: ten in. Please do not lick the form. It is a website, but still.',
+  16: 'Office note: the kettle has been put on. It is not for you, but it is on.',
+  21: 'Office note: answers are not marked for handwriting. You are welcome.',
   27: 'Office note: halfway. You’re doing great. Clinically speaking, we have no idea.',
-  40: 'Office note: twelve to go. This form has never once been shorter than it looks.',
+  32: 'Office note: a colleague asked what you’re up to. We said “paperwork”. Technically true.',
+  37: 'Office note: sixteen to go. This form has never once been shorter than it looks.',
+  42: 'Office note: eleven left. The stapler has been located and is standing by.',
+  47: 'Office note: six to go. The assessor is wrapping up their sandwich.',
+  52: 'Office note: final question. Please don’t overthink it. (You will.)',
 };
+const FILING_STEPS = ['Filing your form…', 'Stamping it in triplicate…', 'Adding it up. Carry the one…'];
+const FILING_MS = 1200;
+const FILING_MS_REDUCED = 300;
 const CLICK_DELAY = 250;
 const KEY_DELAY = 160;
 
@@ -20,6 +38,7 @@ const el = {
   app: $('app'), resume: $('resume'), count: $('count'), part: $('part'), progress: $('progress'), fill: $('fill'),
   qno: $('qno'), legend: $('legend'), legendPos: $('legend-pos'), qtext: $('qtext'), answers: $('answers'),
   note: $('note'), back: $('back'), next: $('next'), nextLabel: $('next-label'), restart: $('restart'), live: $('live'),
+  partName: $('part-name'), partGag: $('part-gag'), filing: $('filing'), filingText: $('filing-text'),
   parts: [...document.querySelectorAll('#parts li')],
 };
 const radios = [...el.answers.querySelectorAll('input[name="answer"]')];
@@ -27,6 +46,8 @@ const radios = [...el.answers.querySelectorAll('input[name="answer"]')];
 let state = { answers: {}, pos: 0 };
 let advanceTimer = 0;
 let restartArmed = 0;
+let filing = false;
+let filingTimers = [];
 
 // ---------- storage (tab only) ----------
 function load() {
@@ -63,11 +84,17 @@ function render({ focus = true } = {}) {
   const n = state.pos + 1;
   const value = state.answers[id];
   const partIndex = Math.floor(state.pos / PART_SIZE);
+  const part = PARTS[partIndex];
+  const partStart = state.pos % PART_SIZE === 0;
 
   el.count.textContent = `Question ${n} of ${TOTAL}`;
-  el.part.textContent = `Part ${PARTS[partIndex]} of ${PARTS.length}`;
+  el.part.textContent = `Part ${part.letter} of ${PARTS.length}`;
+  el.partName.textContent = `${part.name}.`;
+  el.partGag.textContent = part.gag;
   el.qno.textContent = `Field ${String(n).padStart(2, '0')}`;
-  el.legendPos.textContent = `Question ${n} of ${TOTAL}. `;
+  el.legendPos.textContent = partStart
+    ? `Part ${part.letter}: ${part.name}. ${part.gag} Question ${n} of ${TOTAL}. `
+    : `Question ${n} of ${TOTAL}. `;
   el.qtext.textContent = BY_ID.get(id).text;
 
   for (const r of radios) {
@@ -113,6 +140,7 @@ function choose(value) {
 }
 
 function go(delta) {
+  if (filing) return;
   const target = state.pos + delta;
   if (target < 0) return;
   if (target >= TOTAL) { finish(); return; }
@@ -143,13 +171,52 @@ function finish() {
     el.live.textContent = `Question ${state.pos + 1} still needs an answer.`;
     return;
   }
-  const hash = encode(score(state.answers));
-  wipe();
-  state = { answers: {}, pos: 0 };
-  window.location.assign(`results.html${hash}`);
+  // Same-box answering (46+ of one answer, or agreeing or disagreeing with nearly
+  // everything, opposite statements included) gets the form handed back, not a result.
+  const hash = isReturned(state.answers) ? `#r=${RETURNED}` : encode(score(state.answers));
+  startFiling(() => {
+    wipe();
+    state = { answers: {}, pos: 0 };
+    // Tells results.js this result was just filled in here (its "your results" view). Holds no answers.
+    try { sessionStorage.setItem(FRESH_KEY, '1'); } catch { /* storage blocked: results shows the shared view */ }
+    window.location.assign(`results.html${hash}`);
+  });
+}
+
+// A short "filing your form" beat before results. Controls are locked while it runs.
+function startFiling(done) {
+  if (filing) return;
+  filing = true;
+  clearTimeout(advanceTimer);
+  setLocked(true);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total = reduced ? FILING_MS_REDUCED : FILING_MS;
+  el.filingText.textContent = FILING_STEPS[0];
+  el.filing.hidden = false;
+  el.live.textContent = 'Filing your form. Your results open in a moment.';
+  if (!reduced) {
+    FILING_STEPS.slice(1).forEach((text, i) => {
+      filingTimers.push(setTimeout(() => { el.filingText.textContent = text; }, ((i + 1) * total) / FILING_STEPS.length));
+    });
+  }
+  filingTimers.push(setTimeout(done, total));
+}
+function stopFiling() {
+  filingTimers.forEach(clearTimeout);
+  filingTimers = [];
+  filing = false;
+  el.filing.hidden = true;
+  setLocked(false);
+}
+function setLocked(on) {
+  el.app.classList.toggle('is-filing', on);
+  for (const r of radios) r.disabled = on;
+  el.restart.disabled = on;
+  if (on) { el.back.disabled = true; el.next.disabled = true; }
 }
 
 function restart() {
+  if (filing) return;
   if (!restartArmed) {
     el.restart.textContent = 'Sure? Tap again to wipe every answer';
     restartArmed = setTimeout(disarm, 5000);
@@ -183,7 +250,7 @@ el.answers.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (filing || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
   const t = e.target;
   if (t instanceof HTMLElement && (t.isContentEditable || (t.tagName === 'INPUT' && t.type !== 'radio') || t.tagName === 'TEXTAREA')) return;
   if (!/^[1-5]$/.test(e.key)) return;
@@ -211,9 +278,12 @@ if (saved && Object.keys(saved.answers).length) {
 el.app.hidden = false;
 render({ focus: false });
 
+// Coming Back from results (bfcache or a fresh load where the browser restores the
+// last ticked radio): always redraw from saved state so no ghost answer shows.
 window.addEventListener('pageshow', (e) => {
-  if (!e.persisted) return;
+  if (e.persisted || filing) stopFiling();
   const again = load();
   state = again || { answers: {}, pos: 0 };
+  if (!again) el.resume.hidden = true;
   render({ focus: false });
 });

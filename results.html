@@ -5,15 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Your results &middot; How Crazy Am I?</title>
-<meta name="description" content="Results from a joke quiz about a real proposal. Not a diagnosis.">
+<title>Form HC-1 &middot; How Crazy Am I?</title>
+<meta name="description" content="52 questions. Not a diagnosis. Find out what your form gets flagged for.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Crazy Am I? Form HC-1">
+<meta property="og:description" content="52 questions. Not a diagnosis. Find out what your form gets flagged for.">
+<meta property="og:image" content="https://wittbuilds.com/persona/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Form HC-1: How Crazy Am I? 52 questions. Your turn. Stamped not a diagnosis.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Crazy Am I? Form HC-1">
+<meta name="twitter:description" content="52 questions. Not a diagnosis. Find out what your form gets flagged for.">
+<meta name="twitter:image" content="https://wittbuilds.com/persona/assets/og-card.png">
 <meta name="theme-color" content="#F4EFE6">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 <script type="module" src="js/results.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to your results</a>
+<a class="skip" href="#main">Skip to the form</a>
 
 <header class="masthead">
   <div class="formstrip"><div class="wrap formstrip__in"><span>Form HC-1 (Rev. 12/26)</span><span class="formstrip__mid">Dept. of Unserious Assessment</span><span>Page 3 of 4</span></div></div>
@@ -31,7 +42,7 @@
 <main id="main" class="results">
   <div class="wrap">
     <div class="rhead">
-      <h1>Your results</h1>
+      <h1 id="rtitle">Your form</h1>
       <div class="stamp stamp--thunk">
         <svg viewBox="0 0 340 132" role="img" aria-labelledby="stamp-title">
           <title id="stamp-title">Rubber stamp: Not a diagnosis</title>
@@ -58,13 +69,16 @@
 
     <noscript>
       <div class="noscript">
-        <p><strong>Your results are drawn by JavaScript in your browser.</strong> Nothing is sent anywhere, but without JavaScript this page can&rsquo;t read the link. Switch it on for this site and reload.</p>
+        <p><strong>This form is drawn by JavaScript in your browser.</strong> Nothing is sent anywhere, but without JavaScript this page can&rsquo;t read the link. Switch it on for this site and reload.</p>
       </div>
     </noscript>
 
     <div class="banner" id="banner" hidden>
-      <p>Example result. These are made-up answers, not yours.</p>
-      <a href="test.html">Take the test yourself <span aria-hidden="true">&rarr;</span></a>
+      <p id="banner-text"></p>
+      <div class="banner__acts">
+        <a class="btn" id="banner-cta" href="test.html">Your turn: fill in your own form <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" id="banner-compare" href="results.html" hidden>Compare with my form</a>
+      </div>
     </div>
 
     <section class="state" id="state-empty" aria-labelledby="empty-h" hidden>
@@ -81,42 +95,58 @@
       <p><a class="btn btn--big" href="test.html">Take the test <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></p>
     </section>
 
-    <div class="rgrid" id="result" hidden>
-      <section class="card a-dial" aria-labelledby="level-num">
-        <span class="field__no">Field 01 &middot; Personality functioning</span>
-        <svg class="dial" id="dial" role="img" aria-labelledby="dial-title"><title id="dial-title">Dial</title></svg>
-        <div class="level">
-          <h2 class="level__num" id="level-num">Level</h2>
-          <p class="level__funny" id="level-funny"></p>
-          <p class="level__real" id="level-real"></p>
+    <section class="state state--returned" id="state-returned" aria-labelledby="returned-h" hidden>
+      <div class="stamp stamp--returned stamp--thunk">
+        <svg viewBox="0 0 340 132" role="img" aria-labelledby="returned-stamp-title">
+          <title id="returned-stamp-title">Rubber stamp: Returned unprocessed</title>
+          <g filter="url(#stamp-ink)">
+            <rect x="5" y="5" width="330" height="122" rx="10" fill="none" stroke="currentColor" stroke-width="7"/>
+            <rect x="16" y="16" width="308" height="100" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <text class="stamp__text stamp__ret" x="170" y="62" text-anchor="middle" font-size="34" textLength="270" lengthAdjust="spacingAndGlyphs">RETURNED</text>
+            <text class="stamp__text stamp__ret" x="170" y="101" text-anchor="middle" font-size="30" textLength="270" lengthAdjust="spacingAndGlyphs">UNPROCESSED</text>
+          </g>
+        </svg>
+      </div>
+      <h2 id="returned-h">Form returned unprocessed</h2>
+      <p id="returned-lead">You ticked the same sort of box nearly all the way down. Some questions on Form HC-1 say opposite things on purpose, so a form like that gives the assessor nothing to score.</p>
+      <p>Our assessor has stamped it and sent it back. There is no score, no level and no card, because there is nothing to score.</p>
+      <p class="state__acts"><a class="btn btn--big" id="returned-cta" href="test.html">Retake the form <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></p>
+      <p class="state__small">Please answer as one person this time. Any one person will do.</p>
+    </section>
+
+    <div class="rstack" id="result" hidden>
+      <!-- One person's form -->
+      <section class="card rhero" id="hero" aria-labelledby="flag-kick" hidden>
+        <span class="field__no">Field 01 &middot; Findings</span>
+        <div class="rhero__dial">
+          <svg class="dial" id="dial" role="img" aria-labelledby="dial-title"><title id="dial-title">Dial</title></svg>
+          <div class="level">
+            <p class="level__num" id="level-num">Level</p>
+            <p class="level__funny" id="level-funny"></p>
+            <p class="level__real" id="level-real"></p>
+          </div>
         </div>
-        <p class="shareline"><span class="label shareline__label">Share line</span><span class="shareline__text"><span class="hl" id="share-line"></span></span></p>
-      </section>
-
-      <section class="card a-domains" aria-labelledby="domains-h">
-        <span class="field__no">Field 02 &middot; Trait domains</span>
-        <h2 id="domains-h">Six trait domains</h2>
-        <div class="domains-wrap">
-          <svg class="radar" id="radar" role="img" aria-labelledby="radar-title"><title id="radar-title">Radar chart</title></svg>
-          <ul class="domains" id="domains"></ul>
+        <div class="flag">
+          <h2 class="flag__kick" id="flag-kick">Your form was flagged for</h2>
+          <p class="flag__line"><span class="hl" id="flag-line"></span></p>
+          <p class="flag__note" id="flag-note"></p>
+          <p class="flag__also" id="flag-also" hidden></p>
         </div>
       </section>
 
-      <section class="card a-pattern" id="pattern-card" aria-labelledby="pattern-h">
-        <span class="field__no">Field 03 &middot; Optional extra</span>
-        <p class="tag" id="pattern-tag">Joke-adjacent section</p>
-        <h2 id="pattern-h">Closest classic pattern</h2>
-        <div id="pattern"></div>
+      <!-- Two forms side by side -->
+      <section class="card cmp" id="cmp" aria-labelledby="cmp-h" hidden>
+        <span class="field__no">Field 01 &middot; Side by side</span>
+        <h2 class="cmp__h" id="cmp-h">Two forms, side by side</h2>
+        <div class="cmp__forms" id="cmp-forms"></div>
+        <h3 class="cmp__lines-h">What the assessor noticed</h3>
+        <ul class="cmp__lines" id="cmp-lines"></ul>
+        <p class="cmp__fine">No winner, no totals, no &ldquo;crazier&rdquo;. Just two forms.</p>
       </section>
 
-      <section class="card meaning a-meaning" aria-labelledby="meaning-h">
-        <span class="field__no">Field 04 &middot; Plain English</span>
-        <h2 id="meaning-h">What this actually means</h2>
-        <div id="meaning"></div>
-      </section>
-
-      <section class="support a-support" id="support" aria-labelledby="support-h">
+      <section class="support" id="support" aria-labelledby="support-h">
         <h2 id="support-h">Talk to a professional</h2>
+        <p class="support__note" id="support-note" hidden></p>
         <div class="support__grid">
           <div>
             <h3>Find someone qualified</h3>
@@ -144,29 +174,81 @@
         </div>
       </section>
 
-      <section class="card a-actions" aria-labelledby="actions-h">
-        <span class="field__no">Field 05 &middot; Filing</span>
-        <h2 id="actions-h">Keep it, share it, or bin it</h2>
-        <div class="actions-wrap">
-          <div>
+      <section class="card share" id="actions" aria-labelledby="actions-h">
+        <span class="field__no">Field 02 &middot; Filing</span>
+        <h2 id="actions-h">Here&rsquo;s my form. Your turn.</h2>
+        <div class="share__wrap">
+          <div class="share__main">
             <div class="actions__row">
               <button class="btn" type="button" id="copy">Copy link</button>
               <a class="btn btn--ghost" id="save" href="results.html" download="how-crazy-am-i.png" aria-disabled="true">Save image</a>
               <button class="btn btn--ghost" type="button" id="share" hidden>Share</button>
-              <a class="btn btn--ghost" href="test.html" id="retake">Retake</a>
+              <button class="btn btn--ghost" type="button" id="challenge" hidden>Challenge a friend</button>
             </div>
             <p class="actions__status" id="status" role="status" aria-live="polite"></p>
             <div class="copyfield" id="copyfield" hidden>
-              <label class="label" for="copyurl">Your results link</label>
-              <input id="copyurl" type="text" readonly>
+              <label class="label" for="copyurl" id="copyurl-label">Your link</label>
+              <textarea id="copyurl" rows="3" readonly></textarea>
             </div>
-            <p>The link holds the level, six domain steps and, when shown, the pattern letter(s). Never the answers. If you just took the test, your answers were wiped from this tab when this page opened, and nothing was ever sent anywhere.</p>
+            <div class="namefield" id="namefield" hidden>
+              <label class="label" for="sharename">First name on the link <span class="namefield__opt">(optional)</span></label>
+              <input id="sharename" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="16" aria-describedby="sharename-hint">
+              <p class="namefield__hint" id="sharename-hint">Letters only, up to 16. It goes into the link and onto the image, and nowhere else.</p>
+            </div>
+            <div class="sizes" role="group" aria-labelledby="sizes-label">
+              <span class="label" id="sizes-label">Image size</span>
+              <div class="sizes__row">
+                <button class="sizes__btn" type="button" id="size-post" aria-pressed="true">Post <span class="sizes__dim">4:5</span></button>
+                <button class="sizes__btn" type="button" id="size-story" aria-pressed="false">Story <span class="sizes__dim">9:16</span></button>
+              </div>
+            </div>
+            <p class="share__privacy" id="privacy">The link carries the level, six domain steps and, only if you add one, a first name. Never the answers. Your answers were wiped from this tab when this page opened, and nothing was ever sent anywhere.</p>
+            <p class="share__retake"><a class="tap" href="test.html" id="retake">Retake the form</a></p>
           </div>
           <figure class="sharecard" id="sharecard" hidden>
             <img id="card-img" alt="" width="1080" height="1350">
-            <figcaption>Share card preview, 1080 by 1350 pixels. &ldquo;Save image&rdquo; downloads it.</figcaption>
+            <figcaption id="card-cap">Share image preview, 1080 by 1350 pixels. &ldquo;Save image&rdquo; downloads it.</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section class="card a-domains" id="domains-card" aria-labelledby="domains-h" hidden>
+        <span class="field__no">Field 03 &middot; Trait domains</span>
+        <h2 id="domains-h">Six trait domains</h2>
+        <p class="domains__key">Each bar has five steps. Steps 3 and 4 are &ldquo;spicy&rdquo;.</p>
+        <ul class="domains" id="domains"></ul>
+      </section>
+
+      <section class="card a-domains" id="pairs-card" aria-labelledby="pairs-h" hidden>
+        <span class="field__no">Field 03 &middot; Trait domains</span>
+        <h2 id="pairs-h">Six domains, two forms</h2>
+        <p class="domains__key" id="pairs-key">Each bar has five steps. Steps 3 and 4 are &ldquo;spicy&rdquo;.</p>
+        <ul class="pairs" id="pairs"></ul>
+      </section>
+
+      <section class="card a-pattern" id="pattern-card" aria-labelledby="pattern-h" hidden>
+        <span class="field__no">Field 04 &middot; Optional extra</span>
+        <p class="tag">Joke-adjacent section</p>
+        <h2 id="pattern-h">Closest classic pattern</h2>
+        <div id="pattern"></div>
+      </section>
+
+      <section class="card meaning a-meaning" id="meaning-card" aria-labelledby="meaning-h">
+        <span class="field__no" id="meaning-no">Field 05 &middot; Plain English</span>
+        <h2 id="meaning-h">What this actually means</h2>
+        <div id="meaning"></div>
+      </section>
+
+      <div class="support-slot" id="support-low"></div>
+
+      <section class="disclaimer" id="disclaimer" aria-labelledby="disc-h">
+        <h2 id="disc-h">The small print, in large print</h2>
+        <p><strong>This is not a diagnosis.</strong> How Crazy Am I? is a joke quiz about a real proposal to change how the DSM describes personality. We wrote the questions, made up the cut points and never tested any of it on anyone. Only a trained clinician, after a proper conversation, can say anything about anyone&rsquo;s personality.</p>
+        <details class="disclaimer__more">
+          <summary>Why a quiz can&rsquo;t diagnose</summary>
+          <p>There is no comparison group, no follow-up question, and nobody checking whether a bad week, a good week or a cup of coffee skewed the answers. A quiz can&rsquo;t ask what has been going on, how long it has lasted, or what else might explain it. It can start a conversation. It can&rsquo;t end one.</p>
+        </details>
+        <p><a href="science.html">How this quiz works, and the real science behind it</a></p>
       </section>
     </div>
   </div>
@@ -175,7 +257,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p><strong>Not a diagnosis.</strong> Not the DSM, not the PID-5, not affiliated with the APA. <a href="science.html">How this quiz works</a>.</p>
-    <p>No cookies, no analytics, no network calls. This page reads your result from its own link.</p>
+    <p>No cookies, no analytics, no network calls. This page reads the form from its own link.</p>
     <p class="site-foot__form">Form HC-1 (Rev. 12/26) &middot; Page 3 of 4 &middot; <a href="science.html#credits">Sources and credits</a></p>
   </div>
 </footer>

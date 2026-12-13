@@ -8,6 +8,13 @@
 <title>The test &middot; How Crazy Am I?</title>
 <meta name="description" content="52 questions, one at a time. Not a diagnosis. Nothing leaves your browser.">
 <meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Crazy Am I? Form HC-1">
+<meta property="og:description" content="52 questions. Not a diagnosis. Find out what your form gets flagged for.">
+<meta property="og:image" content="https://wittbuilds.com/persona/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
 <script type="module" src="js/test.js"></script>
@@ -46,6 +53,7 @@
           <p class="test__count" id="count">Question 1 of 52</p>
           <p class="test__section" id="part">Part A of 4</p>
         </div>
+        <p class="test__gag"><strong class="test__partname" id="part-name">Identity and Other Mysteries.</strong> <span id="part-gag">Questions about you. Please answer as yourself, not as your best day.</span></p>
         <div class="progress" id="progress" role="progressbar" aria-label="Answered so far" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0" aria-valuetext="0 of 52 answered">
           <div class="progress__fill" id="fill"></div>
         </div>
@@ -56,14 +64,19 @@
             <fieldset class="q">
               <legend id="legend" tabindex="-1"><span class="sr-only" id="legend-pos">Question 1 of 52. </span><span id="qtext">Loading the form&hellip;</span></legend>
               <div class="answers" id="answers">
-                <label class="answer"><input type="radio" name="answer" value="1"><span class="answer__text">Strongly disagree</span><span class="answer__key" aria-hidden="true">1</span></label>
-                <label class="answer"><input type="radio" name="answer" value="2"><span class="answer__text">Disagree</span><span class="answer__key" aria-hidden="true">2</span></label>
-                <label class="answer"><input type="radio" name="answer" value="3"><span class="answer__text">Neutral</span><span class="answer__key" aria-hidden="true">3</span></label>
-                <label class="answer"><input type="radio" name="answer" value="4"><span class="answer__text">Agree</span><span class="answer__key" aria-hidden="true">4</span></label>
-                <label class="answer"><input type="radio" name="answer" value="5"><span class="answer__text">Strongly agree</span><span class="answer__key" aria-hidden="true">5</span></label>
+                <label class="answer"><input type="radio" name="answer" value="1" autocomplete="off"><span class="answer__text">Strongly disagree</span><span class="answer__key" aria-hidden="true">1</span></label>
+                <label class="answer"><input type="radio" name="answer" value="2" autocomplete="off"><span class="answer__text">Disagree</span><span class="answer__key" aria-hidden="true">2</span></label>
+                <label class="answer"><input type="radio" name="answer" value="3" autocomplete="off"><span class="answer__text">Neutral</span><span class="answer__key" aria-hidden="true">3</span></label>
+                <label class="answer"><input type="radio" name="answer" value="4" autocomplete="off"><span class="answer__text">Agree</span><span class="answer__key" aria-hidden="true">4</span></label>
+                <label class="answer"><input type="radio" name="answer" value="5" autocomplete="off"><span class="answer__text">Strongly agree</span><span class="answer__key" aria-hidden="true">5</span></label>
               </div>
             </fieldset>
             <div class="office-note__live" aria-live="polite"><p class="office-note" id="note" hidden></p></div>
+          </div>
+          <div class="filing" id="filing" hidden>
+            <span class="filing__stamp" aria-hidden="true">Received</span>
+            <p class="filing__text" id="filing-text">Filing your form&hellip;</p>
+            <p class="filing__sig">Signed: the assessor (a JavaScript file)</p>
           </div>
         </div>
 
@@ -80,10 +93,10 @@
 
       <aside class="test__aside" aria-label="Form status">
         <ol class="sections" id="parts">
-          <li><span class="tickbox" aria-hidden="true"></span>Part A &middot; Q 1&ndash;13<span class="sr-only part-state"></span></li>
-          <li><span class="tickbox" aria-hidden="true"></span>Part B &middot; Q 14&ndash;26<span class="sr-only part-state"></span></li>
-          <li><span class="tickbox" aria-hidden="true"></span>Part C &middot; Q 27&ndash;39<span class="sr-only part-state"></span></li>
-          <li><span class="tickbox" aria-hidden="true"></span>Part D &middot; Q 40&ndash;52<span class="sr-only part-state"></span></li>
+          <li><span class="tickbox" aria-hidden="true"></span><span class="sections__label">Part A &middot; Q 1&ndash;13<span class="sections__name">Identity and Other Mysteries</span></span><span class="sr-only part-state"></span></li>
+          <li><span class="tickbox" aria-hidden="true"></span><span class="sections__label">Part B &middot; Q 14&ndash;26<span class="sections__name">Feelings, Unprocessed</span></span><span class="sr-only part-state"></span></li>
+          <li><span class="tickbox" aria-hidden="true"></span><span class="sections__label">Part C &middot; Q 27&ndash;39<span class="sections__name">Conduct in Group Chats</span></span><span class="sr-only part-state"></span></li>
+          <li><span class="tickbox" aria-hidden="true"></span><span class="sections__label">Part D &middot; Q 40&ndash;52<span class="sections__name">Rules, Rituals and the Dishwasher</span></span><span class="sr-only part-state"></span></li>
         </ol>
         <div class="office" role="note" aria-label="For office use only">
           <span class="office__head">For office use only</span>
